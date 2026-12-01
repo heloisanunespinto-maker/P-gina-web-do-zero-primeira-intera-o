@@ -1,0 +1,48 @@
+// Alternar Modo Claro / Escuro
+const btnTema = document.getElementById("btn-tema");
+
+btnTema.addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        btnTema.textContent = "☀️ Modo Claro";
+    } else {
+        btnTema.textContent = "🌙 Modo Escuro";
+    }
+});
+
+// Sistema de Curtidas
+const LIMITE_LIKES = 10;
+const botoes = document.querySelectorAll(".btn-like");
+
+botoes.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+        let artigo = botao.closest(".conteudo");
+        let mensagemStatus = artigo.querySelector(".mensagem-status");
+        let contadorSpan = botao.querySelector("span");
+        let quantidadeAtual = Number(contadorSpan.textContent);
+        let jaCurtido = botao.classList.contains("curtido");
+
+        if (jaCurtido) {
+            quantidadeAtual--;
+            botao.classList.remove("curtido");
+            mensagemStatus.textContent = "tirou a curtida!";
+            mensagemStatus.className = "mensagem-status removido";
+        } else {
+            if (quantidadeAtual < LIMITE_LIKES) {
+                quantidadeAtual++;
+                botao.classList.add("curtido");
+                mensagemStatus.textContent = "curtiu o post!!";
+                mensagemStatus.className = "mensagem-status sucesso";
+            }
+        }
+
+        contadorSpan.textContent = quantidadeAtual;
+
+        if (quantidadeAtual >= LIMITE_LIKES) {
+            botao.disabled = true;
+            let msgLimite = artigo.querySelector(".mensagem-limite");
+            if (msgLimite) msgLimite.style.display = "block";
+        }
+    });
+});
