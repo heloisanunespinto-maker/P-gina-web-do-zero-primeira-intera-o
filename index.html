@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Blog</title>
+    <!-- Chama o arquivo CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -17,6 +18,7 @@
             Vou compartilhar conhecimentos sobre o filme
             "O Túmulo dos Vagalumes" - Estúdio Ghibli.
         </p>
+        <button id="btn-tema">🌙 Modo Escuro</button>
     </header>
 
     <main>
@@ -44,7 +46,7 @@
             </p>
 
             <button class="btn-like">💗 <span>0</span></button>
-            <button class="btn-like">👍​ <span>0</span></button>
+            <button class="btn-like">👍 <span>0</span></button>
             
             <div class="mensagem-status"></div>
             <div class="mensagem-limite">Limite de curtidas atingido!</div>
@@ -74,58 +76,15 @@
             </p>
 
             <button class="btn-like">💗 <span>0</span></button>
-            <button class="btn-like">👍​ <span>0</span></button>
+            <button class="btn-like">👍 <span>0</span></button>
 
             <div class="mensagem-status"></div>
             <div class="mensagem-limite">Limite de curtidas atingido!</div>
         </article>
     </main>
 
-    <script>
-        const LIMITE_LIKES = 10;
-
-        const botoes = document.querySelectorAll(".btn-like");
-
-        botoes.forEach(function (botao) {
-            botao.addEventListener("click", function () {
-                let artigo = botao.closest(".conteudo");
-                let mensagemStatus = artigo.querySelector(".mensagem-status");
-                let contadorSpan = botao.querySelector("span");
-                let quantidadeAtual = Number(contadorSpan.textContent);
-                let jaCurtido = botao.classList.contains("curtido");
-
-                if (jaCurtido) {
-                    // Tira a curtida
-                    quantidadeAtual--;
-                    botao.classList.remove("curtido");
-
-                    // Mensagem ao remover a curtida
-                    mensagemStatus.textContent = "tirou a curtida!";
-                    mensagemStatus.className = "mensagem-status removido";
-                } else {
-                    // Adiciona a curtida se não tiver atingido o limite
-                    if (quantidadeAtual < LIMITE_LIKES) {
-                        quantidadeAtual++;
-                        botao.classList.add("curtido");
-
-                        // Mensagem ao curtir o post
-                        mensagemStatus.textContent = "curtiu o post!!";
-                        mensagemStatus.className = "mensagem-status sucesso";
-                    }
-                }
-
-                // Atualiza o número exibido
-                contadorSpan.textContent = quantidadeAtual;
-
-                // Verifica se atingiu o limite máximo de curtidas
-                if (quantidadeAtual >= LIMITE_LIKES) {
-                    botao.disabled = true;
-                    let msgLimite = artigo.querySelector(".mensagem-limite");
-                    if (msgLimite) msgLimite.style.display = "block";
-                }
-            });
-        });
-    </script>
+    <!-- Chama o arquivo JavaScript -->
+    <script src="script.js"></script>
 </body>
 
 </html>
